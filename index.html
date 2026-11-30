@@ -1,39 +1,57 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
 <title>GOLD MASTER AI XAUUSD</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--line:#26364d;--muted:#9aabc2;--gold:#e9bd55;--green:#28c58b;--red:#f06c75}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2b);color:#edf3fb;font:15px system-ui,Arial,sans-serif}
-main{max-width:760px;margin:auto;padding:18px 14px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:800;letter-spacing:.7px}.sub,.muted{color:var(--muted);font-size:12px}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2b);color:#edf3fb;font:15px system-ui,Arial}
+main{max-width:760px;margin:auto;padding:18px 14px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-weight:800;letter-spacing:.7px}
+.sub,.muted{color:var(--muted);font-size:12px}
 .pill{border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:11px;color:var(--muted)}
-.card{background:rgba(18,29,46,.96);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 8px 30px #0002}
-.signal{font-size:30px;font-weight:900;letter-spacing:1px;margin:8px 0}.wait{color:var(--gold)}.buy{color:var(--green)}.sell{color:var(--red)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{background:#0c1727;border:1px solid var(--line);border-radius:12px;padding:11px}.metric small{display:block;color:var(--muted);font-size:11px}.metric b{display:block;font-size:17px;margin-top:4px;overflow-wrap:anywhere}
-label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0a1423;color:#fff;font-size:14px}
-button{border:0;border-radius:10px;padding:12px 15px;font-weight:700;background:var(--gold);color:#1a1a1a;margin-top:12px;width:100%}button.secondary{background:#26364d;color:#fff}
-.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #24344a}.row:last-child{border:0}
+.card{background:rgba(18,29,46,.96);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.signal{font-size:30px;font-weight:900;margin:8px 0}
+.wait{color:var(--gold)}.buy{color:var(--green)}.sell{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.metric{background:#0c1727;border:1px solid var(--line);border-radius:12px;padding:11px}
+.metric small{display:block;color:var(--muted);font-size:11px}
+.metric b{display:block;font-size:17px;margin-top:4px;overflow-wrap:anywhere}
+button{border:0;border-radius:10px;padding:12px 15px;font-weight:700;background:var(--gold);color:#1a1a1a;margin-top:12px;width:100%}
+button.secondary{background:#26364d;color:#fff}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #24344a}
+.row:last-child{border:0}
 .notice{font-size:12px;line-height:1.55;color:#c1ccda;background:#0b1728;border-left:3px solid var(--gold);padding:11px;border-radius:8px;margin-top:12px}
-.good{color:var(--green)}.bad{color:var(--red)}.tf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tf .metric b{font-size:14px}
-a{color:#f1cc72}footer{color:var(--muted);font-size:11px;text-align:center;margin:22px 0}
-</style></head>
-<body><main>
-<div class="top"><div><div class="brand">✦ GOLD MASTER AI</div><div class="sub">XAUUSD · ANDROID FREE EDITION</div></div><span class="pill" id="connection">BELUM TERHUBUNG</span></div>
+.tf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tf .metric b{font-size:14px}
+footer{color:var(--muted);font-size:11px;text-align:center;margin:22px 0}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+ <div><div class="brand">✦ GOLD MASTER AI</div><div class="sub">XAUUSD · ANDROID FREE EDITION</div></div>
+ <span class="pill" id="connection">MENGHUBUNGKAN...</span>
+</div>
+
 <section class="card">
  <div class="muted">STATUS SINYAL · CONFIRMED MODE</div>
  <div id="signal" class="signal wait">WAIT</div>
- <div id="reason" class="muted">Masukkan API key gratis untuk mulai mengumpulkan candle.</div>
+ <div id="reason" class="muted">Menunggu data pasar...</div>
  <div class="grid" style="margin-top:14px">
-  <div class="metric"><small>HARGA TERAKHIR (USD)</small><b id="price">—</b></div>
-  <div class="metric"><small>WAKTU DATA (UTC)</small><b id="stamp">—</b></div>
+  <div class="metric"><small>HARGA TERAKHIR</small><b id="price">—</b></div>
+  <div class="metric"><small>WAKTU DATA UTC</small><b id="stamp">—</b></div>
   <div class="metric"><small>ENTRY REFERENSI</small><b id="entry">—</b></div>
   <div class="metric"><small>STOP LOSS</small><b id="sl">—</b></div>
   <div class="metric"><small>TAKE PROFIT 1</small><b id="tp1">—</b></div>
   <div class="metric"><small>TAKE PROFIT 2</small><b id="tp2">—</b></div>
  </div>
 </section>
+
 <section class="card">
  <b>Konfirmasi multi-timeframe</b>
  <div class="tf" style="margin-top:12px">
@@ -45,63 +63,191 @@ a{color:#f1cc72}footer{color:var(--muted);font-size:11px;text-align:center;margi
  <div class="row"><span class="muted">Pembaruan berikutnya</span><b id="next">—</b></div>
  <div class="row"><span class="muted">Pembaruan terakhir</span><b id="updated">—</b></div>
 </section>
+
 <section class="card">
- <b>Pengaturan koneksi data</b>
- <label for="apikey">RealMarketAPI key (gratis)</label>
- <input id="apikey" type="password" autocomplete="off" placeholder="Tempel API key milikmu">
- <button id="connect">Simpan & mulai pemantauan</button>
+ <b>Koneksi data pasar</b>
+ <div class="notice">Website terhubung melalui Cloudflare Worker. API key tersimpan di Cloudflare dan tidak perlu dimasukkan di halaman ini.</div>
+ <button id="connect">Mulai pemantauan</button>
  <button id="stop" class="secondary">Hentikan pemantauan</button>
- <div class="notice">API key disimpan hanya di penyimpanan browser HP ini. Jangan kirim atau bagikan key kepada siapa pun. Koneksi mengambil candle M1 terbaru; aplikasi mengumpulkan candle selama halaman aktif, lalu membentuk M5 dan M15 sendiri.</div>
 </section>
+
 <section class="card">
- <b>Aturan sinyal</b>
+ <b>Aturan analisis</b>
  <div class="row"><span class="muted">Indikator</span><b>EMA 20/50 · RSI 14 · MACD</b></div>
- <div class="row"><span class="muted">Konfirmasi BUY</span><b>3 timeframe bullish</b></div>
- <div class="row"><span class="muted">Konfirmasi SELL</span><b>3 timeframe bearish</b></div>
- <div class="row"><span class="muted">Risk/Reward target</span><b>ATR-based · 1R / 2R</b></div>
- <div class="notice">Sinyal hanya dihitung dari candle yang berhasil dikumpulkan aplikasi. Sampai data cukup, status tetap WAIT. Data penyedia eksternal bukan kuotasi eksekusi Valetax.</div>
+ <div class="row"><span class="muted">BUY</span><b>3 timeframe bullish</b></div>
+ <div class="row"><span class="muted">SELL</span><b>3 timeframe bearish</b></div>
+ <div class="row"><span class="muted">Target</span><b>ATR · 1R / 2R</b></div>
+ <div class="notice">M5 dan M15 dibentuk dari data M1 yang dikumpulkan saat halaman aktif. Diperlukan waktu pengumpulan data yang cukup. Sinyal WAIT berarti belum ada konfirmasi. Data eksternal bisa berbeda dari harga Valetax MT5.</div>
 </section>
 <footer>GOLD MASTER AI · Alat bantu analisis, bukan nasihat keuangan. Tidak melakukan transaksi otomatis.</footer>
 </main>
+
 <script>
+const WORKER="https://gold-master-api.ariefirmsnsyah13.workers.dev";
 const $=id=>document.getElementById(id);
-const KEY='gmai_xau_key', STORE='gmai_xau_m1';
-let timer=null, tickTimer=null, candles=loadCandles(), lastOpen='', seconds=60;
-function loadCandles(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch{return []}}
-function save(){localStorage.setItem(STORE,JSON.stringify(candles.slice(-2500)))}
-function fmt(x){return Number.isFinite(x)?x.toFixed(2):'—'}
-function setStatus(t,ok=false){$('connection').textContent=t;$('connection').style.color=ok?'#28c58b':'#e9bd55'}
-function aggregate(src,n){let out=[];for(let i=0;i+n<=src.length;i+=n){let a=src.slice(i,i+n);if(a.length!==n)continue;out.push({t:a[0].t,o:a[0].o,h:Math.max(...a.map(x=>x.h)),l:Math.min(...a.map(x=>x.l)),c:a[a.length-1].c})}return out}
-function ema(values,p){if(values.length<p)return [];let k=2/(p+1),e=values.slice(0,p).reduce((a,b)=>a+b,0)/p,out=Array(p-1).fill(null);out.push(e);for(let i=p;i<values.length;i++){e=values[i]*k+e*(1-k);out.push(e)}return out}
-function rsi(v,p=14){if(v.length<=p)return null;let g=0,l=0;for(let i=1;i<=p;i++){let d=v[i]-v[i-1];if(d>0)g+=d;else l-=d}g/=p;l/=p;for(let i=p+1;i<v.length;i++){let d=v[i]-v[i-1];g=(g*(p-1)+Math.max(d,0))/p;l=(l*(p-1)+Math.max(-d,0))/p}return l===0?100:100-100/(1+g/l)}
-function analyze(a){if(a.length<60)return {side:'WAIT',why:'Data belum cukup (minimal 60 candle per timeframe).'};let c=a.map(x=>x.c),e20=ema(c,20),e50=ema(c,50),r=rsi(c),macd=ema(c,12),sigBase=ema(c,26);if(!r||!e20.length||!e50.length)return {side:'WAIT'};let i=c.length-1,prev=i-1;let mline=macd[i]-sigBase[i], prevLine=macd[prev]-sigBase[prev];let bullish=c[i]>e20[i]&&e20[i]>e50[i]&&r>=52&&mline>0&&mline>=prevLine;let bearish=c[i]<e20[i]&&e20[i]<e50[i]&&r<=48&&mline<0&&mline<=prevLine;return {side:bullish?'BUY':bearish?'SELL':'WAIT',r,ema20:e20[i],ema50:e50[i]}}
-function atr(a,p=14){if(a.length<p+1)return null;let tr=[];for(let i=1;i<a.length;i++)tr.push(Math.max(a[i].h-a[i].l,Math.abs(a[i].h-a[i-1].c),Math.abs(a[i].l-a[i-1].c)));return tr.slice(-p).reduce((x,y)=>x+y,0)/p}
+const STORE="gmai_xau_m1";
+let candles=[];
+let timer=null,tick=null,seconds=60,lastOpen="";
+
+try{candles=JSON.parse(localStorage.getItem(STORE)||"[]")}catch{candles=[]}
+
+function fmt(x){return Number.isFinite(x)?x.toFixed(2):"—"}
+function status(t,ok=false){
+ $("connection").textContent=t;
+ $("connection").style.color=ok?"#28c58b":"#e9bd55";
+}
+function save(){
+ localStorage.setItem(STORE,JSON.stringify(candles.slice(-2500)));
+}
+function aggregate(src,n){
+ const groups=new Map();
+ for(const c of src){
+  const bucket=Math.floor(new Date(c.t).getTime()/(n*60000));
+  if(!groups.has(bucket))groups.set(bucket,[]);
+  groups.get(bucket).push(c);
+ }
+ const out=[];
+ for(const a of groups.values()){
+  if(a.length!==n)continue;
+  out.push({
+   t:a[0].t,o:a[0].o,
+   h:Math.max(...a.map(x=>x.h)),
+   l:Math.min(...a.map(x=>x.l)),
+   c:a[a.length-1].c
+  });
+ }
+ return out;
+}
+function ema(v,p){
+ if(v.length<p)return [];
+ const k=2/(p+1);
+ let e=v.slice(0,p).reduce((a,b)=>a+b,0)/p;
+ const out=Array(p-1).fill(null);
+ out.push(e);
+ for(let i=p;i<v.length;i++){
+  e=v[i]*k+e*(1-k);out.push(e);
+ }
+ return out;
+}
+function rsi(v,p=14){
+ if(v.length<=p)return null;
+ let g=0,l=0;
+ for(let i=1;i<=p;i++){
+  const d=v[i]-v[i-1];
+  if(d>0)g+=d;else l-=d;
+ }
+ g/=p;l/=p;
+ for(let i=p+1;i<v.length;i++){
+  const d=v[i]-v[i-1];
+  g=(g*(p-1)+Math.max(d,0))/p;
+  l=(l*(p-1)+Math.max(-d,0))/p;
+ }
+ return l===0?100:100-100/(1+g/l);
+}
+function analyze(a){
+ if(a.length<60)return {side:"WAIT"};
+ const c=a.map(x=>x.c);
+ const e20=ema(c,20),e50=ema(c,50),r=rsi(c);
+ const fast=ema(c,12),slow=ema(c,26);
+ const i=c.length-1;
+ const macd=fast[i]-slow[i];
+ const prev=fast[i-1]-slow[i-1];
+ const buy=c[i]>e20[i]&&e20[i]>e50[i]&&r>=52&&macd>0&&macd>=prev;
+ const sell=c[i]<e20[i]&&e20[i]<e50[i]&&r<=48&&macd<0&&macd<=prev;
+ return {side:buy?"BUY":sell?"SELL":"WAIT"};
+}
+function atr(a,p=14){
+ if(a.length<p+1)return null;
+ const tr=[];
+ for(let i=1;i<a.length;i++){
+  tr.push(Math.max(a[i].h-a[i].l,
+   Math.abs(a[i].h-a[i-1].c),
+   Math.abs(a[i].l-a[i-1].c)));
+ }
+ return tr.slice(-p).reduce((x,y)=>x+y,0)/p;
+}
 function render(){
- const m1=analyze(candles),m5=analyze(aggregate(candles,5)),m15=analyze(aggregate(candles,15));
- for(let [id,x] of [['m1',m1],['m5',m5],['m15',m15]]){$(id).textContent=x.side;$(id).style.color=x.side==='BUY'?'#28c58b':x.side==='SELL'?'#f06c75':'#e9bd55'}
- $('count').textContent=candles.length;
- let side='WAIT',why='Menunggu konfirmasi BUY/SELL yang searah pada M1, M5, dan M15.';
- if(m1.side==='BUY'&&m5.side==='BUY'&&m15.side==='BUY'){side='BUY';why='Ketiga timeframe mengonfirmasi bullish.'}
- if(m1.side==='SELL'&&m5.side==='SELL'&&m15.side==='SELL'){side='SELL';why='Ketiga timeframe mengonfirmasi bearish.'}
- $('signal').textContent=side;$('signal').className='signal '+(side==='BUY'?'buy':side==='SELL'?'sell':'wait');$('reason').textContent=why;
- let last=candles[candles.length-1],a=atr(candles),entry=last?.c;
- $('price').textContent=fmt(entry);$('stamp').textContent=last?new Date(last.t).toISOString().slice(11,19):'—';
- if(side!=='WAIT'&&a&&entry){let risk=a*1.5,sl=side==='BUY'?entry-risk:entry+risk;$('entry').textContent=fmt(entry);$('sl').textContent=fmt(sl);$('tp1').textContent=fmt(side==='BUY'?entry+risk:entry-risk);$('tp2').textContent=fmt(side==='BUY'?entry+2*risk:entry-2*risk)}
- else{$('entry').textContent=$('sl').textContent=$('tp1').textContent=$('tp2').textContent='—'}
+ const m1=analyze(candles);
+ const m5=analyze(aggregate(candles,5));
+ const m15=analyze(aggregate(candles,15));
+ for(const [id,x] of [["m1",m1],["m5",m5],["m15",m15]]){
+  $(id).textContent=x.side;
+  $(id).style.color=x.side==="BUY"?"#28c58b":x.side==="SELL"?"#f06c75":"#e9bd55";
+ }
+ $("count").textContent=candles.length;
+ let side="WAIT";
+ let why="Menunggu konfirmasi searah pada M1, M5, dan M15.";
+ if(m1.side==="BUY"&&m5.side==="BUY"&&m15.side==="BUY"){
+  side="BUY";why="Ketiga timeframe mengonfirmasi bullish.";
+ }
+ if(m1.side==="SELL"&&m5.side==="SELL"&&m15.side==="SELL"){
+  side="SELL";why="Ketiga timeframe mengonfirmasi bearish.";
+ }
+ if(candles.length<60)why="Mengumpulkan minimal 60 candle M1.";
+ else if(aggregate(candles,15).length<60)why="Mengumpulkan data M15. Perlu sekitar 15 jam data M1.";
+ $("signal").textContent=side;
+ $("signal").className="signal "+(side==="BUY"?"buy":side==="SELL"?"sell":"wait");
+ $("reason").textContent=why;
+ const last=candles[candles.length-1],a=atr(candles);
+ const entry=last?.c;
+ $("price").textContent=fmt(entry);
+ $("stamp").textContent=last?new Date(last.t).toISOString().slice(11,19):"—";
+ if(side!=="WAIT"&&a&&entry){
+  const risk=a*1.5;
+  const sl=side==="BUY"?entry-risk:entry+risk;
+  $("entry").textContent=fmt(entry);
+  $("sl").textContent=fmt(sl);
+  $("tp1").textContent=fmt(side==="BUY"?entry+risk:entry-risk);
+  $("tp2").textContent=fmt(side==="BUY"?entry+2*risk:entry-2*risk);
+ }else{
+  $("entry").textContent=$("sl").textContent=$("tp1").textContent=$("tp2").textContent="—";
+ }
 }
 async function poll(){
- const key=$('apikey').value.trim()||localStorage.getItem(KEY);if(!key){setStatus('API KEY DIBUTUHKAN');return}
  try{
-  let u=new URL('https://api.realmarketapi.com/api/v1/price');u.searchParams.set('apiKey',key);u.searchParams.set('symbolCode','XAUUSD');u.searchParams.set('timeFrame','M1');
-  let r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);let d=await r.json();
-  if(!d.openTime||!Number.isFinite(Number(d.closePrice)))throw new Error('Format data tidak dikenali');
-  if(d.openTime!==lastOpen&&!candles.some(x=>x.t===d.openTime)){candles.push({t:d.openTime,o:+d.openPrice,h:+d.highPrice,l:+d.lowPrice,c:+d.closePrice});candles=candles.slice(-2500);lastOpen=d.openTime;save()}
-  $('updated').textContent=new Date().toLocaleTimeString('id-ID');setStatus('TERHUBUNG · DATA EKSTERNAL',true);render();
- }catch(e){setStatus('KONEKSI GAGAL');$('reason').textContent='Gagal mengambil data: '+e.message+'. Periksa API key, koneksi, atau kuota provider.'}
+  const r=await fetch(WORKER+"/api/price?tf=M1");
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const d=await r.json();
+  if(!d.openTime||!Number.isFinite(Number(d.closePrice)))throw new Error(JSON.stringify(d));
+  if(d.openTime!==lastOpen&&!candles.some(x=>x.t===d.openTime)){
+   candles.push({
+    t:d.openTime,o:+d.openPrice,
+    h:+d.highPrice,l:+d.lowPrice,c:+d.closePrice
+   });
+   candles=candles.slice(-2500);
+   lastOpen=d.openTime;
+   save();
+  }
+  $("updated").textContent=new Date().toLocaleTimeString("id-ID");
+  status("TERHUBUNG",true);
+  render();
+ }catch(e){
+  status("KONEKSI GAGAL");
+  $("reason").textContent="Gagal mengambil data: "+e.message;
+ }
 }
-function start(){let k=$('apikey').value.trim();if(!k){alert('Masukkan API key terlebih dahulu.');return}localStorage.setItem(KEY,k);if(timer)clearInterval(timer);poll();timer=setInterval(poll,60000);seconds=60;if(tickTimer)clearInterval(tickTimer);tickTimer=setInterval(()=>{seconds=seconds<=1?60:seconds-1;$('next').textContent=seconds+' detik'},1000)}
-$('connect').onclick=start;$('stop').onclick=()=>{clearInterval(timer);clearInterval(tickTimer);timer=tickTimer=null;setStatus('PEMANTAUAN DIHENTIKAN')};
-$('apikey').value=localStorage.getItem(KEY)||'';render();
-if($('apikey').value)start();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&timer)poll()});
-</script></body></html>
+function start(){
+ if(timer)clearInterval(timer);
+ if(tick)clearInterval(tick);
+ poll();
+ seconds=60;
+ timer=setInterval(poll,60000);
+ tick=setInterval(()=>{
+  seconds=seconds<=1?60:seconds-1;
+  $("next").textContent=seconds+" detik";
+ },1000);
+}
+$("connect").onclick=start;
+$("stop").onclick=()=>{
+ clearInterval(timer);clearInterval(tick);
+ timer=tick=null;
+ status("PEMANTAUAN DIHENTIKAN");
+};
+render();
+start();
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden&&timer)poll();
+});
+</script>
+</body>
+</html>
