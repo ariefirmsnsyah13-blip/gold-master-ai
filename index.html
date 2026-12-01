@@ -203,7 +203,43 @@ function render(){
   $("entry").textContent=$("sl").textContent=$("tp1").textContent=$("tp2").textContent="—";
  }
 }
-async function poll(){
+async function loadHistory(){
+ try{
+  const r=await fetch(WORKER+"/api/candles?tf=M1&limit=2000");
+  if(!r.ok)throw new Error("HTTP "+r.status);
+
+  const d=await r.json();
+  if(!d.success||!Array.isArray(d.data)){
+   throw new Error("Format data D1 tidak valid");
+  }
+
+  const merged=new Map();
+
+  for(const c of d.data){
+   merged.set(c.t,c);
+  }
+
+  for(const c of candles){
+   merged.set(c.t,c);
+  }
+
+  candles=Array.from(merged.values())
+   .sort((a,b)=>new Date(a.t)-new Date(b.t))
+   .slice(-2500);
+
+  if(candles.length){
+   lastOpen=candles[candles.length-1].t;
+  }
+
+  save();
+  render();
+
+  console.log("HISTORI D1 BERHASIL:",candles.length,"candle");
+ }catch(e){
+  console.error("GAGAL MEMUAT HISTORI D1:",e);
+ }
+}
+ async function poll(){
  try{
   const r=await fetch(WORKER+"/api/price?tf=M1");
   if(!r.ok)throw new Error("HTTP "+r.status);
@@ -226,10 +262,15 @@ async function poll(){
   $("reason").textContent="Gagal mengambil data: "+e.message;
  }
 }
-function start(){
+async function start(){
  if(timer)clearInterval(timer);
  if(tick)clearInterval(tick);
- poll();
+
+ status("MEMUAT HISTORI D1...");
+ await loadHistory();
+
+ await poll();
+
  seconds=60;
  timer=setInterval(poll,60000);
  tick=setInterval(()=>{
